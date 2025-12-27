@@ -1,0 +1,2761 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rmd City</title>
+    <style>
+
+                * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid #000000;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #504d45, #000000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            box-shadow: 0 0 30px rgb(80, 77, 69);
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #504d45, #000000);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #ffffff;
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #504d45, #000000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9));
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FFF, #504d45, #000000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 24px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .discord-login {
+            display: inline-block;
+            padding: 18px 50px;
+            background: #000000;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgb(80, 77, 69);
+            animation: fadeInUp 1s ease 0.4s backwards;
+            border: 2px solid #fefefe;
+        }
+
+        .discord-login:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgb(80, 77, 69);
+            background: #000000;
+        }
+
+        .apply-now-btn {
+            display: none;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #504d45, #000000);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgb(80, 77, 69);
+            border: 2px solid #fefefe;
+            cursor: pointer;
+        }
+
+        .apply-now-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px hsl(41, 43%, 72%);
+            background: linear-gradient(135deg, #504d45, #000000);
+        }
+
+        /* باقي الCSS */
+        .section {
+            padding: 100px 50px;
+            position: relative;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 68px;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #FFF, #504d45);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .player-card {
+            background: hsl(41, 43%, 72%);
+            border: 2px solid hsl(41, 43%, 72%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-card:hover {
+            transform: translateY(-10px);
+            border-color: #000000;
+            box-shadow: 0 20px 60px rgb(80, 77, 69);
+        }
+
+        .player-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 3px solid #504d45;
+            background: linear-gradient(135deg, #504d45, #000000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .player-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #fefefe;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .job-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid rgb(80, 77, 69);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px);
+            border-color: #504d45;
+            box-shadow: 0 20px 60px rgb(80, 77, 69);
+        }
+
+        .job-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fefefe;
+        }
+
+        .job-description {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .apply-info {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 18px;
+            color: #fefefe;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #504d45;
+        }
+
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .rule-item {
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px solid rgb(80, 77, 69);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .rule-item:hover {
+            background: rgb(0, 0, 0);
+            border-color: #504d45;
+            transform: translateX(-5px);
+        }
+        
+        .rule-title {
+            padding: 20px 25px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fefefe;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .rule-title::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .rule-item.active .rule-title::after {
+            content: '-';
+        }
+        
+        .rule-desc {
+            padding: 0 25px;
+            height: 0;
+            overflow: hidden;
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        
+        .rule-item.active .rule-desc {
+            padding: 0 25px 25px 25px;
+            height: auto;
+            opacity: 1;
+        }
+        
+        .application-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgb(80, 77, 69);
+            border: 2px solid rgb(80, 77, 69);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgb(80, 77, 69);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #504d45, #000000);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #fefefe;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #000000, #504d45);
+            transform: translateY(-3px);
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgb(80, 77, 69), transparent);
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .circle:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            bottom: 10%;
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(30px, 30px) scale(1.1);
+            }
+        }
+
+        .logout-btn {
+            background: rgba(255, 0, 0, 0.3);
+            color: white;
+            border: 1px solid #ffffff;
+            border-radius: 10px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 0, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+            nav {
+                gap: 20px;
+                font-size: 14px;
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+.section-title {
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+            .streamer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .section {
+                padding: 60px 20px;
+            }
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+            .application-form {
+                padding: 20px;
+            }
+        }
+.small-btn-container {
+    display: flex;
+    gap: 15px; /* المسافة بين الزرين */
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.small-square-btn {
+    min-width: 160px;  /* طول مناسب للنص */
+    height: 50px;       /* ارتفاع ثابت */
+    font-size: 14px;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    background: linear-gradient(135deg, #3cff00, #3cff00);
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 0 10px; /* بادينج صغير للنص */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.small-square-btn.reject {
+    background: rgb(255, 0, 0);
+}
+
+.small-square-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255,0,0,0.5);
+}
+
+.small-square-btn.reject:hover {
+    background: #ff0000;
+}
+/* قسم الإدارة - مشابه لصناع المحتوى */
+/* قسم الإدارة - مشابه لصناع المحتوى */
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 90px;
+    max-width: 100px;
+    margin: 0 auto;
+}
+
+.admin-card {
+    background: rgb(0, 0, 0);
+    border: 2px solid rgb(80, 77, 69);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-card:hover {
+    transform: translateY(-10px);
+    border-color: #504d45;
+    box-shadow: 0 20px 60px rgb(80, 77, 69);
+}
+
+.admin-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 90%;
+    margin: 0 auto 7px; /* تقليل المسافة تحت الصورة */
+    border: 3px solid #504d45;
+    background: linear-gradient(135deg, #504d45, #000000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+
+.admin-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.admin-name {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #fefefe;
+    margin-top: 23px; /* زيادة كبيرة في المسافة من الأعلى */
+}
+
+.admin-role {
+    font-size: 16px;
+    color: #ccc;
+}
+
+  .follow-activation-btn {
+    display: none;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #008000, #00FF00);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 10px 40px rgba(0, 255, 0, 0.4);
+    border: 2px solid #fefefe;
+    cursor: pointer;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.follow-activation-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 255, 0, 0.6);
+    background: linear-gradient(135deg, #00FF00, #008000);
+}
+
+.activation-info {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 100, 0, 0.3);
+    border-radius: 10px;
+    border: 1px solid #00FF00;
+    display: none;
+}  
+  .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+        .streamer-card {
+            background: rgb(0, 0, 0);
+            border: 2px solid #504d45;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .streamer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgb(0, 0, 0);
+            border-color: #ffffff;
+        }
+
+        .streamer-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid #504d45;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #504d45, #000000);
+        }
+
+
+        .streamer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .streamer-role {
+            font-size: 18px;
+            color: #504d45;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+.players-role {
+    font-size: 16px;
+    color: #ccc;
+}
+
+        /* الهيدر */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            border-bottom: 2px solid #504d45;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #504d45, #000000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* الأقسام */
+        .section {
+            padding: 80px 20px 20px 20px;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* ستايلات المتجر */
+        .store-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .store-title {
+            text-align: center;
+            font-size: 65px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #FFF, #504d45);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: rgb(0, 0, 0);
+            border: 2px solid rgb(80, 77, 69);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #504d45;
+            box-shadow: 0 10px 30px rgb(0, 0, 0);
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: bold; 
+            margin-bottom: 10px;
+            color: #fefefe;
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: #504d45;
+            margin-bottom: 15px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background: #504d45;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #504d45;
+            border-radius: 5px;
+            color: white;
+            padding: 5px;
+        }
+
+        .add-to-cart-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #504d45, #000000);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(135deg, #000000, #504d45);
+        }
+
+        /* سلة التسوق */
+        .cart-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgb(80, 77, 69);
+            border: 2px solid #504d45;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 24px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #FF0000;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .cart-container {
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #504d45;
+            border-radius: 15px;
+            padding: 20px;
+            width: 350px;
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 999;
+            display: none;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .cart-title {
+            font-size: 70px;
+            font-weight: bold;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            margin-bottom: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .item-details {
+            flex-grow: 1;
+            text-align: right;
+        }
+
+        .item-name {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .item-price {
+            font-size: 15px;
+            color: #504d45;
+        }
+
+        .item-quantity {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .remove-item {
+            background: rgba(255, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .cart-total {
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+            margin: 15px 0;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #008000, #00FF00);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .checkout-btn:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+
+        /* صفحة الدفع */
+        .payment-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .payment-form {
+            background: #000000;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #504d45;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .payment-title {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #504d45;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .order-summary {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #504d45;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .order-item {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .order-total {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .payment-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .confirm-btn {
+            flex: 1;
+            padding: 10px;
+            background: linear-gradient(135deg, #008000, #00FF00);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            padding: 10px;
+            background: linear-gradient(135deg, #504d45, #000000);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid #00FF00;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+                /* قسم الستريمير الجديد */
+        .streamer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .streamer-card {
+            background: rgb(0, 0, 0);
+            border: 2px solid rgb(80, 77, 69);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .streamer-card:hover {
+            transform: translateY(-10px);
+            border-color: #504d45;
+            box-shadow: 0 20px 60px rgb(80, 77, 69);
+        }
+
+        .streamer-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 3px solid #504d45;
+            background: linear-gradient(135deg, #504d45, #504d45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .streamer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff0000;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .streamer-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #fefefe;
+        }
+
+        .streamer-role {
+            font-size: 16px;
+            color: #504d45;
+            margin-bottom: 15px;
+        }
+
+        .streamer-platform {
+            font-size: 14px;
+            color: #504d45;
+            margin-bottom: 15px;
+        }
+
+        .streamer-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgb(80, 77, 69);
+            border-radius: 10px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: #000000;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #000000;
+        }
+
+        .streamer-social {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgb(80, 77, 69);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #504d45;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgb(80, 77, 69);
+        }
+
+        .social-link:hover {
+            background: #504d45;
+            color: #504d45;
+            transform: scale(1.1);
+        }
+
+        .follow-btn {
+            background: linear-gradient(135deg, #504d45, #504d45);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            border: 2px solid #504d45;
+        }
+
+        .follow-btn:hover {
+            background: linear-gradient(135deg, #504d45, #504d45);
+            transform: translateY(-2px);
+        }
+
+        .streamer-description {
+            color: #504d45;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 10px 0;
+        }/* ستايلات الأقسام الجديدة */
+.new-sections-container {
+    margin-top: 100px;
+}
+
+.broadcaster-card-new {
+    background: rgb(0, 0, 0);
+    border: 2px solid rgb(80, 77, 69);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.broadcaster-card-new:hover {
+    transform: translateY(-10px);
+    border-color: #504d45;
+    box-shadow: 0 15px 40px rgb(80, 77, 69);
+}
+
+.broadcaster-avatar-new {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    background: linear-gradient(135deg, #504d45, #000000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #000000;
+    font-weight: bold;
+    border: 3px solid #504d45;
+    transition: all 0.3s;
+}
+
+.broadcaster-card-new:hover .broadcaster-avatar-new {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgb(80, 77, 69);
+}
+
+.broadcaster-name-new {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fefefe;
+}
+
+.broadcasters-grid-new {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.community-section-new {
+    background: none;
+
+.community-grid-new {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.community-card-new {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgb(80, 77, 69);
+    border-radius: 15px;
+    padding: 35px 30px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.community-card-new:hover {
+    transform: translateY(-5px);
+    border-color: #504d45;
+    box-shadow: 0 10px 30px rgb(80, 77, 69);
+}
+
+.community-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: linear-gradient(135deg, #504d45, #000000);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+    border: 2px solid #504d45;
+    transition: all 0.3s;
+}
+
+.community-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgb(80, 77, 69);
+}
+
+.section-title-new {
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #504d45;
+}
+
+.section-subtitle-new {
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #504d45;
+}
+.section-title-new {
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #504d45 !important;
+    z-index: 10;
+    position: relative;
+}
+
+.section-subtitle-new {
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #ffffff !important;
+}
+/* قسم شاهد أفضل البث - النص فوق المربعات */
+.broadcast-section-header {
+    text-align: center;
+    margin-bottom: 70px;
+    position: relative;
+    z-index: 2;
+}
+
+.broadcast-main-title {
+    font-size: 4.5rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.broadcast-main-title .yellow-text {
+    color: #504d45;
+    text-shadow: 0 0 30px rgba(214, 195, 153, 0.5), 0 0 50px rgb(80, 77, 69);
+    animation: glow-yellow 2s ease-in-out infinite alternate;
+}
+
+.broadcast-main-title .white-text {
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes glow-yellow {
+    from {
+        text-shadow: 0 0 20px #e5ff00, 0 0 30px #e5ff00, 0 0 40px #e5ff00;
+    }
+    to {
+        text-shadow: 0 0 30px #e5ff00, 0 0 40px #e5ff00, 0 0 50px #e5ff00, 0 0 60px #e5ff00;
+    }
+}
+
+.broadcast-subtitle-text {
+    font-size: 1.3rem;
+    color: #ffffff;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    opacity: 0.95;
+}
+
+/* تحسين البطاقات */
+.broadcaster-card-new {
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(20, 20, 0, 0.7));
+    border: 3px solid rgb(80, 77, 69);
+    border-radius: 25px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.broadcaster-card-new:hover {
+    transform: translateY(-15px) scale(1.03);
+    border-color: #504d45;
+    box-shadow: 0 20px 60pxrgb(80, 77, 69);
+}
+
+.broadcaster-avatar-new {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    background: linear-gradient(135deg, #504d45, #000000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #000;
+    border: 4px solid #504d45;
+    box-shadow: 0 10px 30px rgb(80, 77, 69);
+    transition: all 0.3s ease;
+}
+
+.broadcaster-card-new:hover .broadcaster-avatar-new {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 15px 40px rgb(80, 77, 69);
+}
+
+.broadcaster-name-new {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.live-badge-new {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(255, 0, 0, 0.2);
+    border: 2px solid #ff0000;
+    border-radius: 20px;
+    color: #ff0000;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    animation: pulse-live 2s infinite;
+}
+
+@keyframes pulse-live {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1); 
+    }
+    50% { 
+        opacity: 0.8; 
+        transform: scale(1.05); 
+    }
+}
+
+/* استجابة للموبايل */
+@media (max-width: 768px) {
+    .broadcast-main-title {
+        font-size: 2.5rem;
+    }
+    
+    .broadcast-subtitle-text {
+        font-size: 1.1rem;
+        padding: 0 15px;
+    }
+}
+    /* زر تبديل اللغة */
+.language-toggle {
+    position: fixed;
+    top: 100px;
+    left: 20px;
+    z-index: 9999;
+}
+
+.language-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #504d45, #000000);
+    border: 3px solid #ffffff;
+    color: #000;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgb(80, 77, 69);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+}
+
+@keyframes float-btn {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.language-btn:hover {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 15px 40px rgb(80, 77, 69);
+    background: linear-gradient(135deg, #504d45, #504d45);
+}
+
+.language-btn:active {
+    transform: scale(0.95);
+}
+    /* صفحة تسجيل الدخول */
+#login-page {
+    padding: 0;
+}
+
+#login-page.active {
+    display: block !important;
+}
+
+#login-page > div {
+    display: flex !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+#login-page img {
+    max-width: 600px;
+    width: 90%;
+    border-radius: 20px;
+    box-shadow: 0 10px 50px rgba(214, 195, 153, 0.5);
+    animation: fadeInUp 1s ease;
+}
+
+#login-page .discord-login {
+    animation: fadeInUp 1s ease 0.3s backwards;
+}
+     
+        
+        
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <header class="header">
+<img src="https://media.discordapp.net/attachments/1380322339463626852/1433735541245083678/d81953eba5727557.gif?ex=6905c5c6&is=69047446&hm=ee7b3713f72c9b271969d8fe0aaadfdad028b8e6de1b8d977b7d9e7aeab7dc7c&=&width=350&height=350" width="70" height="70" alt="">
+        <nav>
+            <a href="#" onclick="showSection('home')">الرئيسية</a>
+            <a href="#" onclick="showSection('jobs')">الوظائف</a>
+            <a href="#" onclick="showSection('rules')">القوانين</a>
+            <a href="#" onclick="showSection('admin')">الإدارة</a>
+            <a href="#" onclick="showSection('store')">المتجر</a>
+            <div id="userInfo" class="user-info">
+                <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+                <div class="user-avatar" id="userAvatar">?</div>
+                <span id="userName">مستخدم</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+<!-- Home Section -->
+<!-- Home Section -->
+<!-- صفحة تسجيل الدخول -->
+    <section id="login-page" class="section">
+        <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #000000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; z-index: 9999; overflow: hidden;">
+            <!-- الصورة -->
+            <img src="https://media.discordapp.net/attachments/1085294720298795178/1434188719471984741/Desktop_Screenshot_2025.11.01_-_17.33.02.98.png?ex=69076bd4&is=69061a54&hm=e9787e44834113cd54ad465ed8c0193a03b488564b3fe98374593d9cb87a36ae&=&format=webp&quality=lossless&width=550&height=309" 
+                 alt="Rmd City" 
+                 style="max-width: 600px; width: 90%; border-radius: 20px; box-shadow: 0 10px 50px rgba(214, 195, 153, 0.5); animation: fadeInUp 1s ease;">
+            
+            <!-- زر تسجيل الدخول بـ Discord -->
+            <a href="https://discord.com/oauth2/authorize?client_id=1434059267027112047&redirect_uri=http%3A%2F%2Ffi8.bot-hosting.net%3A22222%2F&response_type=code&scope=identify%20email" 
+               class="discord-login" style="animation: fadeInUp 1s ease 0.3s backwards;">
+               🚀 تسجيل الدخول بـ Discord
+            </a>
+        </div>
+    </section>
+
+    <!-- Home Section -->
+<!-- Home Section -->
+<!-- Home Section -->
+<section id="home" class="section active">
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Rmd City  </h1>
+            <p>حياكم الله في سيرفر Rmd City المتخصص في الرول بلاي. نوفر لكم تجربة لعب استثنائية في عالم الجريمة والإنقاذ والمحاماة. انضم إلينا وعش حياتك كما تريد!</p>
+            
+            <!-- زر تسجيل الدخول بـ Discord -->
+            <!-- زر التقديم -->
+            <button id="applyNow" class="apply-now-btn" onclick="startApplication()">
+                📝 قدم الآن
+            </button>
+
+            <script>
+            function startApplication() {
+                // افحص هل المستخدم مسجل الدخول
+                const userInfo = document.getElementById('userInfo');
+                if (userInfo.style.display !== 'flex') {
+                    alert('⚠️ يرجى تسجيل الدخول أولاً باستخدام Discord');
+                    return;
+                }
+
+                // خذ الـID الخاص بالمستخدم من userInfo dataset أو أي طريقة عندك
+                const userId = userInfo.dataset.userid; // تأكد أن لديك data-userid="123456789"
+                
+                // افحص إذا المستخدم قدم مسبقاً
+                const appliedUsers = JSON.parse(localStorage.getItem('appliedUsers') || '[]');
+                if (appliedUsers.includes(userId)) {
+                    alert('⚠️ لقد قدمت بالفعل ولا يمكنك التقديم مرة أخرى.');
+                    return;
+                }
+
+                // 🔹 إخفاء زر التقديم بعد الضغط عليه
+                document.getElementById('applyNow').style.display = 'none';
+
+                // إضافة المستخدم لقائمة المقدمين
+                appliedUsers.push(userId);
+                localStorage.setItem('appliedUsers', JSON.stringify(appliedUsers));
+
+                // إخفاء كل الأقسام
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // عرض قسم التقديم
+                const generalApp = document.getElementById('general-application');
+                generalApp.classList.add('active');
+
+                // عرض التعليمات وإخفاء نموذج الأسئلة
+                document.getElementById('preTestInstructions').style.display = 'block';
+                document.getElementById('testForm').style.display = 'none';
+
+                // النزول لأعلى الصفحة
+                window.scrollTo(0, 0);
+            }
+
+            // عند تحميل الصفحة، افحص إذا المستخدم قدم مسبقاً لإخفاء الزر
+            window.addEventListener('load', () => {
+                const userInfo = document.getElementById('userInfo');
+                if (userInfo.style.display === 'flex') {
+                    const userId = userInfo.dataset.userid;
+                    const appliedUsers = JSON.parse(localStorage.getItem('appliedUsers') || '[]');
+                    if (appliedUsers.includes(userId)) {
+                        document.getElementById('applyNow').style.display = 'none';
+                    }
+                }
+            });
+            </script>
+        </div>
+    </div>
+
+    <!-- الأقسام الجديدة تحت زر التقديم -->
+    <div class="new-sections-container">
+<!-- قسم شاهد أفضل البث -->
+<!-- قسم شاهد أفضل البث -->
+<div style="padding: 80px 0;">
+    
+    <!-- النص فوق المربعات في المنتصف -->
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h2 style="font-size: 3.5rem; font-weight: bold; margin-bottom: 15px;">
+            <span style="color: #504d45; text-shadow: 0 0 30px rgb(80, 77, 69);">شاهد</span>
+            <span style="color: #ffffff;">أفضل البث</span>
+        </h2>
+        <p style="font-size: 1.2rem; color: #ffffff; max-width: 700px; margin: 0 auto;">
+            تابع أفضل البثوث المباشرة لأحداث مميزة في مختلف المجالات.
+        </p>
+    </div>
+
+    <!-- المربعات تحت -->
+            <div class="broadcasters-grid-new">
+        <div class="broadcaster-card-new">
+            <div class="broadcaster-avatar-new">' 𝐖𝐚𝐑</div>
+            <div class="broadcaster-name-new">' 𝐖 𝐚 𝐑 ᴰᴱⱽ</div>
+        </div>
+
+        <div class="broadcaster-card-new">
+            <div class="broadcaster-avatar-new">am</div>
+            <div class="broadcaster-name-new">ammar</div>
+        </div>
+        
+        <div class="broadcaster-card-new">
+            <div class="broadcaster-avatar-new">fas</div>
+            <div class="broadcaster-name-new">fas</div>
+        </div>
+    </div>
+</div>        
+        <div class="community-section-new">
+            <h2 class="section-title-new">مجتمع Rmd City</h2>
+            <p class="section-subtitle-new" style="max-width: 800px; margin: 0 auto 50px; line-height: 1.8;">
+                مجتمع سيرفر "Rmd City" العربي هو مجتمع حيوي يجمع بين اللاعبين والمؤثرين والمشاهدين، مما يخلق بيئة تفاعلية وغنية. يشارك اللاعبون في بناء تجارب مميزة داخل السيرفر، بينما يسهم المؤثرون والاستريمرز في نشر المتعة والإثارة عبر البث المباشر.
+            </p>
+
+            <div class="community-grid-new">
+                <div class="community-card-new">
+                    <h3 style="font-size: 1.6rem; font-weight: bold; margin-bottom: 15px; color: #fff;">من نحن</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.6; color: #ccc; margin-bottom: 25px;">
+                        "Rmd City" هو سيرفر فايف إم مخصص للاعبين العرب. تأسس في عام 2020 بهدف تقديم تجربة لعب استثنائية.
+                    </p>
+                    <a href="#" class="community-btn">اكتشف المزيد</a>
+                </div>
+
+                <div class="community-card-new"> 
+                    <h3 style="font-size: 1.6rem; font-weight: bold; margin-bottom: 15px; color: #fff;">القوانين</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.6; color: #ccc; margin-bottom: 25px;">
+                        القوانين تهدف إلى ضمان المتعة والاحترام بين اللاعبين، مع تنظيم سير اللعبة بطريقة عادلة وشفافة.
+                    </p>
+                    <a href="#" onclick="showSection('rules')" class="community-btn">الاطلاع على القوانين</a>
+                </div>
+
+                <div class="community-card-new">
+                    <h3 style="font-size: 1.6rem; font-weight: bold; margin-bottom: 15px; color: #fff;">اتصل بنا</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.6; color: #ccc; margin-bottom: 25px;">
+                        يمكنك التواصل معنا عن طريق جميع منصات التواصل الاجتماعي سواء الديسكورد او التويتر.
+                    </p>
+<a href="https://discord.gg/Rmd" class="community-btn" target="_blank">الدخول إلى الديسكورد</a>                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+
+
+<script>
+function startApplication() {
+    // افحص هل المستخدم مسجل الدخول
+    const userInfo = document.getElementById('userInfo');
+    if (userInfo.style.display !== 'flex') {
+        alert('⚠️ يرجى تسجيل الدخول أولاً باستخدام Discord');
+        return;
+    }
+
+    // خذ الـID الخاص بالمستخدم من userInfo dataset أو أي طريقة عندك
+    const userId = userInfo.dataset.userid; // تأكد أن لديك data-userid="123456789"
+    
+    // افحص إذا المستخدم قدم مسبقاً
+    const appliedUsers = JSON.parse(localStorage.getItem('appliedUsers') || '[]');
+    if (appliedUsers.includes(userId)) {
+        alert('⚠️ لقد قدمت بالفعل ولا يمكنك التقديم مرة أخرى.');
+        return;
+    }
+
+    // 🔹 إخفاء زر التقديم بعد الضغط عليه
+    document.getElementById('applyNow').style.display = 'none';
+
+    // إضافة المستخدم لقائمة المقدمين
+    appliedUsers.push(userId);
+    localStorage.setItem('appliedUsers', JSON.stringify(appliedUsers));
+
+    // إخفاء كل الأقسام
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    // عرض قسم التقديم
+    const generalApp = document.getElementById('general-application');
+    generalApp.classList.add('active');
+
+    // عرض التعليمات وإخفاء نموذج الأسئلة
+    document.getElementById('preTestInstructions').style.display = 'block';
+    document.getElementById('testForm').style.display = 'none';
+
+    // النزول لأعلى الصفحة
+    window.scrollTo(0, 0);
+}
+
+// عند تحميل الصفحة، افحص إذا المستخدم قدم مسبقاً لإخفاء الزر
+window.addEventListener('load', () => {
+    const userInfo = document.getElementById('userInfo');
+    if (userInfo.style.display === 'flex') {
+        const userId = userInfo.dataset.userid;
+        const appliedUsers = JSON.parse(localStorage.getItem('appliedUsers') || '[]');
+        if (appliedUsers.includes(userId)) {
+            document.getElementById('applyNow').style.display = 'none';
+        }
+    }
+});
+</script>
+            </div>
+        </div>
+    </section>
+
+    <!-- باقي الأقسام -->
+    <section id="players" class="section">
+        <h2 class="section-title">أبرز صناع المحتوى</h2>
+        <div class="players-grid">
+            <div class="player-card">
+<img src="https://cdn.discordapp.com/avatars/1339999902415196221/e8ed441f3cca79498bdd7be08824223e.webp?size=1024" width="100" height="100" alt="يصشيشي">
+                <div class="player-name">rawad</div>
+            </div>
+            
+        </div>
+    </section>
+
+<section id="jobs" class="section">
+    <h2 class="section-title">الوظائف المتاحة</h2>
+    <div class="apply-info">
+        يمكنك طلب التقديم على الوظائف المتاحة داخل سيرفر فايف ام "ReRmdd City" التي تكون بنظام المقابلات او المطلوب منك التقديم من هذا القسم
+    </div>
+    <div class="jobs-grid">
+        <div class="job-card">
+            <div class="job-title">🚓 شرطة Rmd City</div>
+            <div class="job-description">
+                تقديم منتسبين شرطة Rmd City
+            </div>
+        </div>
+        <div class="job-card">
+            <div class="job-title">🚑 إسعاف Rmd City</div>
+            <div class="job-description">
+                نبحث عن الأفراد المهتمين بإنقاذ أرواح الآخرين ومساعدة الناس. !
+            </div>
+        </div>
+        <div class="job-card">
+            <div class="job-title">⚖️ محامي Rmd City</div>
+            <div class="job-description">
+                للتقديم على رخصة المحاماة من نقابة محامين Rmd City، مهنة المحاماة على أراضي دولة ريسبكت الموقرة وفقاً للأنظمة والشروط المعتمدة.
+            </div>
+        </div>
+    </div>
+</section>
+    
+
+
+    <!-- قسم الستريمير الجديد -->
+    <section id="streamers" class="section">
+        <h2 class="section-title">الستريميرز</h2>
+        <div class="streamer-grid">
+            
+            <!-- ستريمير 1 -->
+            <div class="streamer-card">
+                <div class="streamer-avatar">
+                    <img src="https://cdn.discordapp.com/avatars/1339999902415196221/e8ed441f3cca79498bdd7be08824223e.webp?size=1024" alt="ezo">
+                </div>
+                <div class="streamer-name">ezo</div>
+                <div class="streamer-role">ستريمير محترف</div>
+                <div class="streamer-platform">📺 يوتيوب</div>
+                
+                <div class="streamer-stats">
+                    <div class="stat">
+                        <span class="stat-number">15K</span>
+                        <span class="stat-label">متابع</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">250</span>
+                        <span class="stat-label">بث</span>
+                    </div>
+                </div>
+                
+                <p class="streamer-description">
+                    متخصص في الرول بلاي والسيناريوهات التفاعلية. بثوث يومية بمحتوى مميز.
+                </p>
+                
+<div class="streamer-social">
+    <!-- يوتيوب -->
+    <a href="https://www.youtube.com/c/StreamerName" target="_blank" class="social-link" title="يوتيوب">📺</a>
+    
+    <!-- تويتر -->
+    <a href="https://twitter.com/StreamerName" target="_blank" class="social-link" title="تويتر">🐦</a>
+    
+    <!-- انستقرام -->
+    <a href="https://instagram.com/StreamerName" target="_blank" class="social-link" title="انستقرام">📷</a>
+    
+    <!-- تويش -->
+    <a href="https://twitch.tv/StreamerName" target="_blank" class="social-link" title="تويش">🎮</a>
+    
+    <!-- تيك توك -->
+    <a href="https://tiktok.com/@StreamerName" target="_blank" class="social-link" title="تيك توك">🎵</a>
+</div>                
+ </div>
+            
+            <!-- ستريمير 1 -->
+            <div class="streamer-card">
+                <div class="streamer-avatar">
+                    <img src="https://cdn.discordapp.com/avatars/360626031566258176/c24f6b555748e0bcbc189c5e9049e33f.webp?size=1024" alt="0xOvn">
+                </div>
+                <div class="streamer-name">0xOvn</div>
+                <div class="streamer-role">ستريمير محترف</div>
+                <div class="streamer-platform">📺 يوتيوب</div>
+                
+                <div class="streamer-stats">
+                    <div class="stat">
+                        <span class="stat-number">15K</span>
+                        <span class="stat-label">متابع</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">250</span>
+                        <span class="stat-label">بث</span>
+                    </div>
+                </div>
+                
+                <p class="streamer-description">
+                    متخصص في الرول بلاي والسيناريوهات التفاعلية. بثوث يومية بمحتوى مميز.
+                </p>
+                
+<div class="streamer-social">
+    <!-- يوتيوب -->
+    <a href="https://www.youtube.com/c/StreamerName" target="_blank" class="social-link" title="يوتيوب">📺</a>
+    
+    <!-- تويتر -->
+    <a href="https://twitter.com/StreamerName" target="_blank" class="social-link" title="تويتر">🐦</a>
+    
+    <!-- انستقرام -->
+    <a href="https://instagram.com/StreamerName" target="_blank" class="social-link" title="انستقرام">📷</a>
+    
+    <!-- تويش -->
+    <a href="https://twitch.tv/StreamerName" target="_blank" class="social-link" title="تويش">🎮</a>
+    
+    <!-- تيك توك -->
+    <a href="https://tiktok.com/@StreamerName" target="_blank" class="social-link" title="تيك توك">🎵</a>
+</div>                
+ </div>
+
+            
+    </section>
+
+    <script>
+        // وظيفة المتابعة
+        function followStreamer(button) {
+            const streamerName = button.closest('.streamer-card').querySelector('.streamer-name').textContent;
+            button.textContent = '✓ متبوع';
+            button.style.background = 'linear-gradient(135deg, #00ff00, #008800)';
+            button.disabled = true;
+            
+            // إشعار للمستخدم
+            alert(`تمت متابعة ${streamerName} بنجاح!`);
+        }
+
+        // وظيفة تبديل الأقسام
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // إضافة رابط الستريمير في القائمة
+        document.addEventListener('DOMContentLoaded', function() {
+            const nav = document.querySelector('nav');
+            const streamersLink = document.createElement('a');
+            streamersLink.href = '#';
+            streamersLink.textContent = 'الستريميرز';
+            streamersLink.onclick = function() { showSection('streamers'); };
+            
+            // إدراج الرابط قبل رابط المتجر
+            const storeLink = document.querySelector('a[onclick*="store"]');
+            storeLink.parentNode.insertBefore(streamersLink, storeLink);
+        });
+    </script>
+</body>
+</html>
+
+    <!-- قسم المتجر -->
+        <!-- قسم المتجر -->
+    <section id="store" class="section">
+        <div class="store-container">
+            <h1 class="store-title">متجر Rmd City</h1>
+            
+            <div class="store-grid">
+                <!-- المنتج 1 -->
+<div class="product-card">
+    <div class="product-name">تغيير الجنسية</div>
+    <div class="product-price">10 ريال</div>
+    <div class="quantity-selector">
+<input type="text" class="quantity-input" id="quantity-1" value="1" readonly style="border: none; background: transparent;">
+    </div>
+    <button class="add-to-cart-btn" onclick="addToCart(1, 'تغيير الجنسية', 10)">إضافة إلى السلة</button>
+</div                
+                <!-- المنتج 2 -->
+                <div class="product-card">
+                    <div class="product-name">تغيير تاريخ الميلاد</div>
+                    <div class="product-price">10 ريال</div>
+                    <div class="quantity-selector">
+<input type="text" class="quantity-input" id="quantity-2" value="1" readonly style="border: none; background: transparent;">
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart(2, 'تغيير تاريخ الميلاد', 10)">إضافة إلى السلة</button>
+                </div>
+                
+                <!-- المنتج 3 -->
+                <div class="product-card">
+                    <div class="product-name">تغيير الأسم</div>
+                    <div class="product-price">10 ريال</div>
+                    <div class="quantity-selector">
+<input type="text" class="quantity-input" id="quantity-3" value="1" readonly style="border: none; background: transparent;">
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart(3, 'تغيير الأسم', 10)">إضافة إلى السلة</button>
+                </div>
+                
+    
+                <!-- المنتج 4 -->
+                <div class="product-card">
+                    <div class="product-name">حذف الشخصية</div>
+                    <div class="product-price">10 ريال</div>
+                    <div class="quantity-selector">
+<input type="text" class="quantity-input" id="quantity-4" value="1" readonly style="border: none; background: transparent;">
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart(4, 'حذف الشخصية', 10)">إضافة إلى السلة</button>
+                </div>
+            </div>
+        </div>
+            
+    </section>
+
+    <!-- أيقونة سلة التسوق -->
+    <div class="cart-icon" onclick="toggleCart()">
+        🛒
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+
+    <!-- سلة التسوق -->
+    <div class="cart-container" id="cartContainer">
+        <div class="cart-header">
+            <div class="cart-title">سلة التسوق</div>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- العناصر تضاف هنا -->
+        </div>
+        <div class="cart-total" id="cartTotal">المجموع: 0 ريال</div>
+        <button class="checkout-btn" id="checkoutBtn" onclick="startPayment()">الدفع غير متاح</button>
+    </div>
+        
+        
+
+    <!-- صفحة الدفع -->
+    <div class="payment-page" id="paymentPage">
+        <div class="payment-form">
+            <h2 class="payment-title">إتمام عملية الدفع</h2>
+            
+            <div class="form-group">
+                <label>ايدي المستخدم Discord</label>
+                <input type="text" id="discordUsername" placeholder="أدخل اسمك في Discord">
+            </div>
+
+            <div class="form-group">
+                <label>تفاصيل الطلب:</label>
+                <div class="order-summary" id="orderDetails">
+                    <!-- تفاصيل الطلب تظهر هنا -->
+                </div>
+            </div>
+
+            <div class="payment-buttons">
+                <button class="confirm-btn" onclick="completePayment()">تأكيد الدفع</button>
+                <button class="cancel-btn" onclick="cancelPayment()">إلغاء</button>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✅ تم الدفع بنجاح! جاري التحويل...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // وظيفة تبديل الأقسام
+        function showSection(sectionId) {
+            // إخفاء كل الأقسام
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إظهار القسم المطلوب
+            document.getElementById(sectionId).classList.add('active');
+            
+            // التمرير للأعلى
+            window.scrollTo(0, 0);
+        }
+
+        // متغيرات المتجر
+        let cart = [];
+        let cartCount = 0;
+        let cartTotal = 0;
+
+        // وظائف إدارة الكمية
+        function increaseQuantity(productId) {
+            const input = document.getElementById(`quantity-${productId}`);
+            if (parseInt(input.value) < 10) {
+                input.value = parseInt(input.value) + 1;
+            }
+        }
+
+        function decreaseQuantity(productId) {
+            const input = document.getElementById(`quantity-${productId}`);
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        // إضافة إلى السلة
+        function addToCart(productId, productName, productPrice) {
+            const quantity = parseInt(document.getElementById(`quantity-${productId}`).value);
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    quantity: quantity
+                });
+            }
+            
+            updateCart();
+            alert(`تم إضافة ${quantity} من ${productName} إلى السلة`);
+        }
+
+        // تحديث السلة
+        function updateCart() {
+            cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = cartCount;
+            
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = `المجموع: ${cartTotal} ريال`;
+            
+            const cartItemsContainer = document.getElementById('cartItems');
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center; color:#ccc;">السلة فارغة</p>';
+                document.getElementById('checkoutBtn').textContent = 'الدفع غير متاح';
+                document.getElementById('checkoutBtn').style.background = 'gray';
+                document.getElementById('checkoutBtn').disabled = true;
+            } else {
+                cart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'cart-item';
+                    itemElement.innerHTML = `
+                        <div class="item-details">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">${item.price} ريال للواحد</div>
+                            <div class="item-quantity">الكمية: ${item.quantity}</div>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">حذف</button>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+                
+                document.getElementById('checkoutBtn').textContent = `الدفع - ${cartTotal} ريال`;
+                document.getElementById('checkoutBtn').style.background = 'linear-gradient(135deg, #008000, #00FF00)';
+                document.getElementById('checkoutBtn').disabled = false;
+            }
+        }
+
+        // إزالة من السلة
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // إظهار/إخفاء السلة
+        function toggleCart() {
+            const cartContainer = document.getElementById('cartContainer');
+            cartContainer.style.display = cartContainer.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // بدء عملية الدفع
+        function startPayment() {
+            if (cart.length === 0) return;
+            
+            // عرض صفحة الدفع
+            document.getElementById('paymentPage').style.display = 'flex';
+            
+            // عرض تفاصيل الطلب
+            const orderDetails = document.getElementById('orderDetails');
+            orderDetails.innerHTML = '';
+            
+            cart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'order-item';
+                itemDiv.textContent = `${item.name} × ${item.quantity} = ${item.price * item.quantity} ريال`;
+                orderDetails.appendChild(itemDiv);
+            });
+            
+            const totalDiv = document.createElement('div');
+            totalDiv.className = 'order-total';
+            totalDiv.textContent = `المجموع الكلي: ${cartTotal} ريال`;
+            orderDetails.appendChild(totalDiv);
+        }
+
+        // إلغاء الدفع
+        function cancelPayment() {
+            document.getElementById('paymentPage').style.display = 'none';
+            document.getElementById('discordUsername').value = '';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        // إكمال الدفع
+        function completePayment() {
+            const discordUsername = document.getElementById('discordUsername').value.trim();
+            
+            if (!discordUsername) {
+                alert('⚠️ يرجى إدخال ايدي مستخدم Discord');
+                return;
+            }
+
+            // إظهار رسالة النجاح
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // إنشاء تفاصيل الطلب للإرسال للدسكورد
+            const orderDetails = cart.map(item => 
+                `• ${item.name} - الكمية: ${item.quantity} - السعر: ${item.price * item.quantity} ريال`
+            ).join('\n');
+
+            // إرسال البيانات عبر Webhook للدسكورد
+            const webhookData = {
+                embeds: [{
+                    title: "🛒 طلب جديد من المتجر",
+                    color: 0xFFFF00,
+                    fields: [
+                        {
+                            name: "👤 ايدي المستخدم",
+                            value: discordUsername,
+                            inline: true
+                        },
+                        {
+                            name: "💰 المبلغ الإجمالي",
+                            value: `${cartTotal} ريال`,
+                            inline: true
+                        },
+                        {
+                            name: "📦 المنتجات المطلوبة",
+                            value: orderDetails
+                        },
+                        {
+                            name: "🛒 محتويات السلة",
+                            value: "```json\n" + JSON.stringify(cart, null, 2) + "\n```"
+                        }
+                    ],
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            // إرسال للويب هوك (ضع الرابط الخاص بك هنا)
+            fetch('https://discord.com/api/webhooks/1434056922507640997/6UC-63tv8pMeGoEl5bc_cW-aqexWRH1L1Yt0OKaKL_HaREfk-XxJeLcWNKePI3nYqMaG', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(webhookData)
+            })
+            .then(response => {
+                if (response.ok) {
+                    console.log('تم إرسال الطلب للدسكورد بنجاح');
+                }
+            })
+            .catch(error => {
+                console.error('خطأ في إرسال الطلب:', error);
+            });
+
+            // الانتقال لموقع آخر بعد 3 ثواني
+            setTimeout(() => {
+                // مسح السلة
+                cart = [];
+                updateCart();
+                
+                // إخفاء صفحة الدفع
+                document.getElementById('paymentPage').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'none';
+                document.getElementById('discordUsername').value = '';
+                
+                // الانتقال لموقع آخر (ضع الرابط الذي تريد التحويل إليه)
+                window.location.href = 'https://example.com/success';
+            }, 3000);
+        }
+
+        // تهيئة المتجر عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCart();
+        });
+
+    </script>
+
+    <!-- قسم الإدارة الجديد -->
+    <!-- قسم الإدارة الجديد - مشابه لصناع المحتوى -->
+<section id="admin" class="section">
+    <h2 class="section-title">فريق الإدارة</h2>
+    <div class="admin-grid">
+                <div class="admin-card">
+            <div class="admin-avatar">
+                <img src="https://cdn.discordapp.com/avatars/360626031566258176/c24f6b555748e0bcbc189c5e9049e33f.webp?size=1024" alt="">
+            </div>           
+            <div class="admin-name">Team Rmd City</div>
+            <div class="admin-role">0xOvn</div>
+        </div>
+        <div class="admin-card">
+            <div class="admin-avatar">
+                <img src="https://cdn.discordapp.com/avatars/833849810561925160/511a62381e9c00f2cc21255c275bf105.webp?size=1024" alt="">
+            </div>
+            <div class="admin-name">Team Rmd City</div>
+            <div class="admin-role">m7md</div>
+        </div>
+                        <div class="admin-card">    
+            <div class="admin-avatar">
+                <img src="https://cdn.discordapp.com/avatars/1083405338616803411/0925736f49d64e90fa76a42a3ab9a920.webp?size=1024" alt="">
+            </div>
+            <div class="admin-name">Team Rmd City</div>
+            <div class="admin-role">! Bu Khalid</div>
+        </div>
+                <div class="admin-card">
+            <div class="admin-avatar">
+                <img src="https://cdn.discordapp.com/avatars/1339999902415196221/e8ed441f3cca79498bdd7be08824223e.webp?size=1024" alt="">
+            </div>
+            <div class="admin-name">Team Rmd City</div>
+            <div class="admin-role">ezo</div>
+        </div>
+                        <div class="admin-card">
+            <div class="admin-avatar">
+                <img src="https://cdn.discordapp.com/avatars/1317812652218519633/ea8ba7b2462c76389ab72cc2e7c4742d.webp?size=1024" alt="">
+            </div>
+            <div class="admin-name">Team Rmd City</div>
+            <div class="admin-role">Ammar</div>
+        </div>
+        <div class="admin-card">
+            <div class="admin-avatar">
+                <img src="https://cdn.discordapp.com/avatars/1163425967780417546/bf3b01de079e0bcbfb4d6bbd878787a5.webp?size=1024" alt="بابلو">
+            </div>
+            <div class="admin-name">Team Rmd City</div>
+            <div class="admin-role">fas</div>
+        </div>
+        <div class="admin-card">
+            <div class="admin-avatar">
+                <img src="https://cdn.discordapp.com/avatars/966673774797783072/5db7c83897060ad0a0bd8267b264112d.webp?size=1024" alt="k7.L">
+            </div>
+            <div class="admin-name">Team Rmd City</div>
+            <div class="admin-role">war</div>
+           </div>
+            </div>
+  </section>
+
+        
+    <section id="rules" class="section">
+        <h2 class="section-title">القوانين</h2>
+        <div class="rules-list">
+            <div class="rule-item">
+                <div class="rule-title"> قوانين الحياة الجديدة - NLR</div>
+                <div class="rule-desc">
+في حال اغمائك بشكل كامل لا يمكنك الكلام او الحركة او فعل أي شيء في حال تم اسقاطك من قبل شخص و تم انعاشك من قبل مسعفين تستطيع تذكر جميع الاحداث في حال تم اعطائك ابرة "في العيادة الخاصة" من احد اللاعبين اللذين لديهم عداوة معك لا تستطيع تذكر أي شي حصل لك ( منها العداوات او الاحداث )
+
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-title"> باور جيمينج - PowerGaming</div>
+                <div class="rule-desc">
+استخدام الوسائل غير موجودة في اللعبة للحصول على ميزة أو عدم التوافق مع العالم بطريقة معقولة وبشكل واقعي ومنها التالي وهناك الكثير من المواقف والامثلة التي تندرج تحت Powergaming
+
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-title"> الخوف على الحياة - NVL</div>
+                <div class="rule-desc">
+عدم الخوف بشكل واقعي على حياتك عندما تتعرض للتهديد بالأسلحة أو بأذى شديد من وسائل أخرى يعتبر الخوف على الحياة شي اساسي ومهم جدا مثال : اذا كان هناك اداة تعرض حياتك للخطر
+
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-title"> الميتا جيمينج - Metagaming</div>
+                <div class="rule-desc">
+اي معلومة تحصل عليها من خارج المدينة مثال معلومة حصلت عليها من بث او دسكورد او مقطع باليوتيوب كلها تعتبر مخالفة
+
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-title"> القتل العشوائي - RDM</div>
+                <div class="rule-desc">
+قتل الأشخاص دون سبب, تهديد, بصورة عشوائية او بدون عداوة يعتبر القتل العشوائي ممنوع ومخالف للنظام العام للسيرفر.
+
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-title"> قانون تقدير الحياة - NWL</div>
+                <div class="rule-desc">
+هي الحفاظ على حياتك وحياة الآخرين، وعدم التهور، وأن لا تستهين بقتل الأشخاص، وأن لا تقاوم المجرم أو الشرطة او اي شحص يحمل سلاح مهما كان خصوصاُ اذا كنت أعزل، وهذا لا يمنع استعمال حق الدفاع عن النفس عند الضرورة التي تمنعك من طلب مساعدة الشرطة، وبكل الأحوال يجب محاورة اللاعب بشكل جيد والتفاوض معه قبل الشروع بأي عمل يعرض حياة اللاعب الآخر للخطر.
+                </div>
+            </div>
+    <div class="rule-item">
+        <div class="rule-title"> القوانين العامة</div>
+        <div class="rule-desc">
+شروط عامة: العمر المسموح لدخول السيرفر: 18 سنة فما فوق؛ ممنوع استخدام أي شخصية افتراضية إلا من خلال المتجر؛ ممنوع كتابة اسمك بالإنجليزية أو برموز أو تشكيل أو أسماء شخصيات مشهورة؛ يمنع الدخول من أجهزة غير جهازك الشخصي؛ يحق لك امتلاك شخصية واحدة فقط مع شروط تغيير الشخصية؛ ممنوع الستريم سنايب أو التواصل الخارجي أثناء اللعب؛ ممنوع الاعتداء على البوتات أو طلب تعويض؛ ممنوع الكتابة خارج الرول بلاي على تويتر؛ لا يحق الدخول في أحداث كبيرة إلا بمعرفة أسبوعية؛ يمنع القذف، الشتم، الطائفية، السياسة، الدين أو السب المبطّن؛ يمنع استغلال خدمات الجوال للخطف أو القتل؛ يمنع توزيع مبالغ مالية كبيرة إلا بعد معرفة أسبوعية؛ يمنع مشاركة معلوماتك الشخصية؛ يمنع حمل شخصين في نفس الوقت؛ القيادة يجب أن تكون واقعية مع عدم السرعة المفرطة أو قطع الإشارات أو التهور، ويحظر استخدام حركة رفع الدباب من أي مكان.
+        </div>
+    </div>
+    <div class="rule-item">
+        <div class="rule-title"> قوانين الإجرام</div>
+        <div class="rule-desc">
+قوانين الإجرام العامة: ممنوع ملاحقة العساكر بغرض المضايقات أو التدخل أو الترصد لهم؛ يمنع التحلل أو الخروج من المدينة إلا بعد 15 دقيقة من انتهاء السيناريو؛ العداوة: ممنوع تكوين عداوة لأسباب بسيطة مثل مشادة كلامية، حادث بسيط، أو خطف بدون سبب منطقي ويجب التوجه للشرطة ورفع شكوى؛ يمنع الدخول في أي سيناريو إلا بعد معرفة رول بلاي أسبوعية؛ يمنع طلب خدمات الجوال للخطف أو القتل أو السرقة؛ عند رفع سلاح عليك يجب الاستسلام الكامل؛ يمنع خطف أي شخص في مكان عام أو مزدحم ويجب نقله لمكان خالٍ أولاً؛ يمنع خطف أو أخذ رهينة من المعارف ويجب أن تكون الرهينة شخصاً غريباً؛ ممنوع قتل الأشخاص أثناء تنفيذهم للأوامر؛ يسمح بالسرقة في الأماكن المشبوهة مثل مناطق بيع الكوكايين، الجزيرة، وأماكن بيع القروش بعد تهديد الأشخاص؛ مسموح بالترصد في الأماكن المشبوهة ما عدا العيادات الخاصة؛ إذا أسقطت عسكري أو مجرم في سيناريو يمنع نقله للمستشفى إلا إذا كان من عصابتك؛ عند تبادل إطلاق النار يمنع حمل شخص بيدك أثناء الاشتباك؛ ممنوع إعطاء أي معلومات إجرامية للغرباء إلا بعد معرفة أسبوع كامل؛ يحق سرقة العسكري أثناء سيناريو سرقة البنوك، أو عند وجود عداوة سابقة، أو مداهمة حارة العصابة؛ العداوة والسرقة: يحق سرقة مواطن فقط عند وجود عداوة واضحة؛ يمنع تكوين عداوة لأسباب تافهة؛ يجب رفع بلاغ للشرطة عند حدوث مشكلة؛ يمنع الخطف في الأماكن العامة أو مواقع الوظائف؛ ممنوع السرقة العشوائية، أخذ رهائن من المعارف، وقتل الأشخاص أثناء تنفيذهم للأوامر؛ النسيان وإنهاء العداوة: جاري تحديث القسم.
+        </div>
+    </div>
+
+    <div class="rule-item">
+        <div class="rule-title"> نضام الورنات</div>
+        <div class="rule-desc">
+الورنات: بعض المخالفات مستثناة من الورنات؛ 1 >> وارن >> بدون أي إجراء؛ 2 >> وارن >> باند 12 ساعة؛ 3 >> وارن >> بدون أي إجراء؛ 4 >> وارن >> باند 24 ساعة؛ 5 >> وارن >> بدون أي إجراء؛ 6 >> وارن >> باند 3 أيام؛ 7 >> وارن >> بدون أي إجراء؛ 8 >> وارن >> باند 7 أيام؛ 9 >> وارن >> بدون أي إجراء؛ 10 >> وارن >> باند 10 أيام؛ 11 >> وارن >> بدون أي إجراء؛ 12 >> وارن >> باند أسبوعين؛ 13 >> وارن >> بدون أي إجراء؛ 14 >> وارن >> باند 3 أسابيع؛ 15 >> باند 3 أشهر أو نهائي.
+        </div>
+    </div>
+
+    <div class="rule-item">
+        <div class="rule-title"> قوانين الشرطة</div>
+        <div class="rule-desc">
+إيقاف الخدمات: يحق للضابط وما فوق برفع طلب إيقاف خدمات إلى المحكمة ولا يمكن تنفيذ إيقاف الخدمات إلا من خلال حكم من المحكمة. المداهمة: يتم طلب المداهمة من خلال الضباط وما فوق ولا يمكن مداهمة أي شخص إلا من خلال أمر تنفيذ من المحكمة. في حال حدوث أي مخالفة سواء بالرول بلاي أو قوانين الشرطة، سوف يتم محاسبة مسؤول الحالة فقط ويتحمل مسؤولية الأفراد. يجب على العسكري عدم إخراج السلاح إلا بعد أن يقوم المجرم بإخراج أي سلاحه. يجب على العسكري استخدام نفس فئة الأسلحة "خفيف، ثقيل" المستخدمة من المجرم باستثناء أوامر القيادة. على جميع العساكر والأفراد عدم استخدام الأسلحة النارية في حال استخدام المجرم سلاح أبيض إلا في حالة مهاجمة المجرم للعسكري. في حال التفرقة بين المواطنين في التعامل، سواء التفاوض مع مجرم أو التعامل مع مسعف أو مع مواطن بسوء، سيتم تحويل الموضوع رقابياً، وأن يتم التعامل الكامل بالرول وفي حدوده فقط. في حال تم القبض على المجرم، يتم إعطاؤه التهم الأساسية فقط ولا يتم إضافة أي تهمة أخرى. مثال: في حال سرقة بنك وخطف مواطن وهروب، يتم إعطاؤه سرقة بنك فقط، وفي حال إطلاق النار أو إهانة عسكري يتم إضافتها لسرقة البنك ويطبق ذلك على جميع السرقات. قوانين الشرطة: يجب أن يكون رجل الأمن مهذب تجاه المواطنين ومع زملائه، يجب أن يكون لبقاً في أداء واجبه، متحكم في أعصابه ويتحمل أقصى درجات الصبر والتقدير حتى في مواجهة الاستفزاز الشديد، لا يجوز لهم استخدام لغة أو إيماءات بذيئة أو عنيفة تجاه المواطنين أو زملائه في شرطة Rmd City، لا يجوز لرجال الأمن ارتكاب أي عمل من أعمال الفساد وعليهم أيضاً معارضة ومكافحة كل هذه الأعمال بصرامة والإبلاغ عنها، يجب على رجال الأمن تطبيق القانون، احترام وحماية كرامة الإنسان والحفاظ على حقوق الإنسان لجميع الأشخاص ودعمها، لا يجوز لرجال الأمن استخدام القوة إلا عند الضرورة القصوى أو عند الاعتداء عليه بالضرر ويكون بالقدر المطلوب لأداء واجبهم، يمكن لرجل الأمن ممارسة عمله وتطبيق القانون كلما اقتضت الظروف ذلك سواء بالزي الرسمي أو حتى وهو خارج العمل، يجب الحفاظ على سرية الأمور العسكرية ذات الطبيعة السرية التي في متناول رجل الأمن عند تطبيق القانون ما لم يتطلب أداء الواجب أو متطلبات العدالة خلاف ذلك بشكل صارم، يجب على رجال الأمن ضمان الحماية الكاملة لصحة الأشخاص المحتجزين لديهم ويجب عليهم اتخاذ إجراءات فورية لتأمين العناية الطبية عند الاقتضاء. الخيانة والتمرد: تعتبر الخيانة أو التمرد انهياراً خطيراً في الانضباط والنظام داخل حكومة Rmd City، أي رجل أمن يكون متمرداً يخضع لإجراءات تأديبية قد تؤدي إلى إنهاء الخدمة أو الإعدام بالرصاص، يشمل التمرد أو الخيانة ما يلي: لغة وقحة أو مسيئة أو أفعال تجاه الضابط المشرف أو غيره، الإخفاق أو الرفض المتعمد للامتثال لأمر قانوني صادر عن هذا الضابط أو من القيادات، السخرية من أوامر عضو معين في القيادة أو الضابط المشرف سواء بحضورهم أو غيابهم، لا يجوز لرجال الأمن، في أي وقت، عدم احترام رئيسهم بأي طريقة كانت. القرارات والتعاميم: قد يتم إبطال أي أمر أو قرار عسكري في حالة الطوارئ، يقوم رجال الأمن الذين يكسروا أمراً عسكرياً سابقاً بإبلاغ الضابط المسؤول عن سبب تصرفه على الفور، ستظل المسؤولية عن جميع الإجراءات الحكيمة والمعقولة اللازمة للامتثال للأوامر على عاتق الرئيس الذي أصدر الأمر، في مكان وقوع أي حادث، يكون رجل الأمن المكلف من قبل مركز العمليات هو المسؤول حتى يتم الانتهاء من الحالة بتوجيه من مركز العمليات أو ضابط آخر أعلى رتبة. إساءة استخدام الوظيفة: أثناء حرمانهم من العمل أو إيقاف خدماتهم مؤقتاً، لن يرتدي رجال الأمن الزي الرسمي ولن يمثلوا أنفسهم بصفة رسمية كموظف في شرطة Rmd City أو يتمتعوا بصلاحياتها، يحظر على رجال الأمن استخدام مناصبهم الرسمية أو بطاقة الهوية الرسمية لتحقيق منفعة شخصية أو مالية أو لتجنب عواقب الأعمال غير القانونية، لا يجوز لرجال الأمن أن يعيروا بطاقة هويتهم أو شارته إلى شخص آخر أو السماح بتصويرها أو إعادة إنتاجها دون موافقة قائد الشرطة أو من ينوب عنه. التوقيع على العرائض والتغيب عن العمل: لا يجوز لرجل الأمن التوقيع على عريضة أو عقد باسم أو لقطاع الشرطة دون إذن من قائد الشرطة أو من ينوب عنه، لا يجوز لرجل الأمن بالتغيب عن العمل لأكثر من يومين دون الحصول على إذن موافق عليه من القيادات ويحق للقيادة إقرار فصله دون مطالبة بحقوق مالية، يجب على رجل الأمن أن يكون مجهزاً بالعتاد الكامل قبل مغادرته مركز الشرطة وعلى دراية بالمعلومات المطلوبة لأداء الواجب بشكل صحيح، الأدلّة / الممتلكات التي تم العثور عليها واستعادتها ستتم معالجتها كدليل وفق الإجراءات المعمول بها ولا يجوز لرجل الأمن استخدامها أو العبث بها أو تحريكها من مكانها، المظهر الشخصي: سيحافظ رجال الأمن على مظهر أنيق وارتداء زيهم المتسق مع المنشأة التابعة لسياسة الحكومة وإجراءاتها. إهمال الواجب: يعتبر إخفاق رجل الأمن في اتخاذ الإجراء المناسب أثناء العمل أو خارجه عند وقوع جريمة أو اضطراب أو حالة أخرى تستحق الاهتمام الإداري بمثابة إهمال للواجب، سيشرف الضباط على النشاط أثناء أداء رجل الأمن عمله لضمان الامتثال لجميع السياسات والإجراءات اللازمة. استخدام المخدرات: لن يستخدم رجل الأمن أي مادة خاضعة للرقابة أو مخدرة أو مهلوسة إلا بما يتوافق مع السياسة المعمول بها، وسيتم معاقبة رجل الأمن بأشد العقوبات وقد تصل إلى الفصل في حال وجد معه شيئاً منها، أ- لن يسيء رجال الشرطة معاملة المحتجزين لديه، ب- لا يجوز لموظف الشرطة الإفراج عن أي سجين من مسؤوليته أو الإهمال أو تركه. حقوق المواطن أثناء القبض عليه: يجب عليك الالتزام الصمت إلى حين وضعك في غرفة التحقيق أو الزنزانة، أي شيء ستقوله يمكن أن يستخدم ضدك، لديك الحق في طلب محاميك إذا كان متوفر. استخدام القوة: لن يستخدم رجل الأمن القوة غير الضرورية أو المفرطة، سيستخدم الحد الأدنى من القوة اللازمة للتأثير على عملية الاعتقال والتغلب على أي مقاومة قد تحدث. الأسلحة النارية: لا يجوز استخدام الأسلحة أو عرضها أو التعامل معها بطريقة غير مبالية أو غير حكيمة أو تتعارض مع سياسة Rmd City. عدم الكفاءة: يتحمل رجال الأمن المسؤولية الكاملة عن حسن أداء واجباتهم، يجب أن يحافظوا على الكفاءة الكافية لأداء واجباتهم بشكل صحيح، يؤدي رجال الأمن واجباتهم بطريقة تحافظ على أعلى مستويات الكفاءة في تنفيذ مهام وأهداف إدارة الشرطة، لا يجوز لرجل الأمن أثناء أداء مهام إنفاذ القانون أن يطلب من أجل منفعة شخصية معلومات شخصية من المواطنين أو يقدم معلومات شخصية عن أنفسهم، وأثناء الاتصال بالرجل الأمن المخالف، لن يطلب معلومات شخصية من رجل أمن مخالف أو يقدم معلومات مماثلة إلا لأغراض إنفاذ القانون، هذه القوانين قابلة للتعديل من قبل إدارة شرطة Rmd City في أي وقت.
+        </div>
+    </div>
+
+<div class="rule-item">
+    <div class="rule-title"> قواني الاسعاف</div>
+    <div class="rule-desc">
+يمنع على المسعفين منعا باتا بناء عداوات مع المواطنين، ومنعا باتا القيام بأي نشاط إجرامي، ومنعا باتا حيازة أي نوع من الأسلحة (البيضاء أو النارية)، ويمنع التقديم للإسعاف بالشخصية الإجرامية، ويمنع عليهم العمل في أي أعمال أخرى، ومنعا باتا تسريب أي معلومات تخص أي قطاع حكومي لأي شخص، ويمنع التوجه إلى حالات طلق نار بدون إبلاغ الشرطة (يسمح لهم الاقتراب من الموقع بحيث يفصل بينهم مربع سكني على الأقل عن موقع إطلاق النار)، ويمنع نقل شخص في سيارة الإسعاف أو استخدام سيارة الإسعاف بشكل شخصي أو لتوصيل المواطنين، ويمنع علاج الحالات الجنائية بدون إذن من العساكر، ويمنع إعطاء المواطنين أي عتاد يخص الإسعاف، ويمنع قيادة الهليكوبتر إذا لم يكن معك شهادة الهليكوبتر، ويجب أن تكون التقارير الطبية من رتبة دكتور فما فوق، ويجب احترام موظفي الحكومة وجميع المواطنين والتقليل من أي شخص يعرضك للفصل الفوري، واحترام جميع الرتب الأعلى منك والاستماع لهم وتنفيذ التعليمات الموجهة لك، ويجب إبلاغ مركز العمليات بتحركاتك الميدانية وأخذ الإذن عليها، ويمنع الذهاب إلى السجن من غير طلب وحدة عسكرية، ويمنع التعديل على السيارة من غير إذن المسؤول ويجب أن تكون التعديلات خفيفة لا تغير من مظهر السيارة، ولا يسمح لمركز العمليات الخروج من المستشفى في حال كان هناك أكثر من 3 مسعفين، ويمنع منعًا باتًا تسجيل خروجك والتوجه إلى أي مكان آخر أو قضاء الوقت بدون إجازة داخلية أو إذن من مسؤول، ويمنع نقل المصابين في أي مركبة غير المركبات المخصصة للإسعاف، وفي حال لديك إجازة داخلية يجب وضع جميع أغراض الإسعاف في الخزنة الخاصة، والالتزام بالزي الرسمي المحدد لكل رتبة، وفي حال اعتدائك على أحد الزملاء سيصدر بحقك إنذار مباشر وقد تصل للفصل الفوري، وفي حال وصول الإنذارات إلى 3 سيتم فصلك، وإهمال المصابين وعدم التوجه للبلاغات سوف يعرضك للمحاسبة الفورية، وفي حال تم سرقة أي عدة من معداتك الإسعافية يجب التوجه إلى المسؤولين وتبليغهم وإلا ستحاسب، ويسمح التواجد في المستشفى في حال ما كانت لديك حالة وتستطيع أيضًا التوجه كوحدة حرة بعد أخذ الإذن من العمليات، وأقصى مدة استراحة أو غفوة هي عشر دقائق ويجب تسجيل خروجك أثناء الاستراحة أو الغفوة، وإذا كانت الغفوة أكثر من عشر دقائق يجب عليك الخروج من السيرفر، وممنوع منعًا باتًا التلميح للترقية بأي شكل كان سواء باستفسار أو أي تلميح بسيط وعقوبتها خصم نقاط مع تأخير الترقية، ويجب عرض التقارير الطبية على المسؤولين قبل تسليمها، ويمنع على المسعفين الوشم بجميع أنواعه أو لبس الأساور أو الخواتم، ويجب المحافظة على المركبات الإسعافية نظيفة ومعقمة لسلامة المرضى وسيتم محاسبة كل من يخالف ذلك، وأقصى مدة للإجازة الداخلية هي 4 أيام ويجب وضع جميع الأغراض التي تخص الإسعاف في الخزنة الخاصة بك في المستشفى (سيتم الفصل في حال مخالفة ذلك)، وغياب أكثر من ثلاث أيام متتالية بدون سبب قد يعرضك للإنذار أو للفصل إذا تكرر، ويجب عليك اختيار تخصص خاص بك في حال وصلت إلى رتبة دكتور.    </div>
+</div>
+
+<div class="rule-item">
+    <div class="rule-title">قوانين العدل</div>
+    <div class="rule-desc">
+وزارة العدل في Rmd City هي الجهة العليا المسؤولة عن النظام القضائي والدستوري في الدولة، وتولي أهمية كبرى لسير العدالة وتطبيق القوانين بما يضمن حماية حقوق كل مواطن على أراضي دولة Rmd City، كما تهتم الوزارة بدعم المؤسسات القضائية واستمراريتها، وتعمل على تحقيق النزاهة والشفافية في الإجراءات القانونية بما يضمن العدالة وسيادة القانون في جميع أنحاء المدنية. الرتب الخاصة لوزارة العدل هي: قاضي، مدعي عام، محامي. يجب على المواطن تقدير مكانة الموظف للمنتسب للوزارة، بمن فيها المحامين. رخصة المحامين هي وثيقة قانونية تصدرها الجهات المختصة تتيح للمحامي ممارسة مهنة المحاماة وتمثيل الأفراد أو الجهات أمام المحاكم والهيئات القانونية. يحق للمواطن توكيل محامي خاص مقيد للأمور التجارية أو أمور خاصة أخرى، وحقه توكيل محامي للقضية القائمة له أو عليه، ويجب أن يكون لديه محامي مع إثبات ملكية التوكيل من مكتب المحامين قبل طلبه للمحامي في زنزانات المركز ويحق للعسكري رفض طلب المحامي إن لم يوجد أي إثبات ورقي موقع من مكتب المحامين، ويوجد وقت محدد للتحدث مع المحامي داخل غرفة التحقيق يتم تحديده من مسؤول التحقيق ولا يحق للعسكري التنصت أو سماع الحديث من بين غرفة العزل والتسجيل، ولا يحق للمحامي رفض سجن الموكل من قبل الشرطة، ويحق للمحامي زيارة الموكل السجين في السجن المركزي باستخدام غرفة الزيارات والاستقبال، ولا يحق للمواطن طلب محامي إذا كانت القضية تمت بالجرم المشهود حتى لو كان بين المحامي والمواطن توكيل ساري المفعول، والمواطن الذي تعرض للظلم في جناية أو جنحة يمكنه استكمال الإجراءات العسكرية أثناء وجوده في الزنزانة وبعد انقضاء مدة محكوميته بالسجن يتوجه إلى المحكمة ويرفع دعوى ويكلف محامي لاستكمال القضية أمام المحكمة. القاضي والمدعي العام هما شخصيات اعتبارية للوزارة ويعتبران ممثلين الوزارة وقوانينها، وللقاضي حصانة قانونية تمنع محاسبته أو محاكمته عن الجرائم بما في ذلك القتل أثناء ممارسته لمهامه القضائية إلا وفق إجراءات خاصة يحددها الدستور لضمان استقلال القضاء وحمايته. خطف القاضي والمدعي العام تعد مساءلة قانونية ويحق لهم طلب جلسة محكمة عاجلة ضد المتسبب بالخطف وعقوبتها تصل إلى الإعدام أو السجن المؤبد أو السجن الانفرادي، بينما يحق خطف المحامي للتفاوض في السرقات ويحق للمحامي طلب جلسة قضائية ضدهم ومحاكمتهم بعقوبة مضاعفة. حضور جلسات المحكمة: ممنوع دخول قاعة المحكمة إذا كانت الجلسة مغلقة، وممنوع دخولها بسلاح ناري أو أبيض إذا كانت الجلسة مفتوحة، ومن يخالف يتم محاكمته بقضية جرائم جلسات المحكمة، ويسمح دخول المواطنين بالزي الرسمي فقط ومن يخالف ذلك يحق للمحكمة مخالفته بالذوق العام، والالتزام بالهدوء والصمت داخل قاعة المحكمة ولا يسمح بالتدخل إلا إذا كان هناك طلب مسبق بالتحدث من قبل المحامي (الادعاء أو الدفاع). الطلبات العسكرية: يحق لضباط المركز طلب أمر مداهمة وتفتيش ممتلكات خاصة للمواطن من المحكمة إذا كانت التهمة على المواطن: خطف عسكري أو سرقة عتاد عسكري، زعزعة أمن قومي (الإرهاب)، تجارة أسلحة النارية والخفيفة والثقيلة، تجارة الممنوعات، إساءة والتشهير في برامج التواصل الاجتماعي. الطلبات التجارية والمدنية: السجل التجاري: لكل من يملك تجارة في المدينة يجب استخراج سجل تجاري لتجنب المخالفات، والتوكيل الخاص والمقيد: يجب على التاجر توكيل محامي للأمور الإدارية والقانونية والتنفيذية، وفرض الضريبة التجارية: إلزام الشركات والأفراد العاملين بدفع مبلغ مالي محدد للدولة وفق القوانين المعمول بها لدعم الاقتصاد وتمويل الخدمات العامة، ويحق للمواطن طلب من المحكمة شهادة عدم ممانعة وحذف سجل جنائي بعد ثلاثين يوماً من آخر قضية مسجلة عليه لدى النظام، ولا يحق طلبها إذا كان لديه قضية سجلت عليه من سرقة البنوك أو زعزعة أمن قومي والتحريض، ويحق للمواطن طلب شهادة حسن سيرة وسلوك لإجراء للحصول على وثيقة رسمية تُثبت تمتعه بسجل قانوني نظيف وسلوك حسن. تقديم للرخصة المحاماة (التوظيف): التقديم الإلكتروني عن طريق موقع Rmd City، أن يكون متمتعاً بالأهلية القانونية ومتقمص الشخصية بشكل ممتاز، أن يكون محمود السيرة وحسن السمعة، عمر المتقدم للرخصة 18 سنة فما فوق، جودة الصوت ممتازة وغير مزعجة، يجب تغيير ملامح الوجه كاملاً غير الوجه الافتراضي، وإحضار الشهادات والسيرة الذاتية للمقابلات الشخصية بما يتماشى مع الرول إن وجد.    </div>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+<!-- نموذج التقديم المعدل -->
+<section id="general-application" class="section">
+    <h2 class="section-title">تقديم انضمام لـ Rmd City</h2>
+
+    <!-- المرحلة 1: الشروط والتعليمات -->
+    <div id="preTestInstructions">
+        <div class="application-form">
+            <h3>📖 تعليمات ما قبل الاختبار الإلكتروني</h3>
+            <p>🎥 فيديو شرح طريقة الاختبار (قريباً)</p>
+            <p>📌 خطوات مهمة قبل بدء الاختبار:</p>
+            <ul>
+                <li>تجهيز قصة متكاملة للشخصية مع أهداف واضحة.</li>
+                <li>قراءة القوانين بدقة قبل بدء الاختبار.</li>
+                <li>خطوة واحدة خاطئة قد تبعدك عن القبول.</li>
+            </ul>
+            <p>🚫 تعليمات إلزامية:</p>
+            <ul>
+                <li>يمنع دخول الاختبار عبر الجوال.</li>
+                <li>جودة المايك يجب أن تكون ممتازة.</li>
+                <li>مراجعة القوانين بشكل كامل إلزامية.</li>
+                <li>العمر المسموح: 18 سنة وما فوق.</li>
+                <li>الطلبات يتم مراجعتها من قبل الإدارة.</li>
+                <li>يمنع كتابة إجابات مختصرة أو الغش.</li>
+            </ul>
+<div class="small-btn-container">
+    <button class="small-square-btn" onclick="acceptInstructions()">أوافق على الشروط ✅</button>
+    <button class="small-square-btn reject" onclick="rejectInstructions()">لا أوافق ❌</button>
+</div>
+        </div>
+    </div>
+
+    <!-- المرحلة 2: نموذج الأسئلة -->
+    <div id="testForm" style="display:none;">
+        <div class="application-form">
+            <form id="generalForm">
+                <h3>الجزء الأول: الأسئلة العامة وأسئلة الشخصية</h3>
+                <div class="form-group">
+                    <label>شرفنا باسمك وعمرك الحقيقيين؟ </label>
+                    <input type="text" required>
+                </div>
+<div class="form-group">
+    <label>اكتب ايدي حسابك على Discord </label>
+    <input type="text" id="discordUsername" required>
+</div>
+                <div class="form-group">
+                    <label>
+                        
+                        اسم الشخصية الأول والأخير وتاريخ ميلادها والمنشئ واللغة الخاصه بالشخصية؟ </label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label> ماهي قصة الشخصية؟ ( لاتقل عن 5 اسطر ولا تزيد عن 10 اسطر ) + يوجد تعريف لكيفية الكتابة في الديسكورد يرجى مراجعته قبل كتابة القصة. </label>
+                    <textarea required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ماهي ايجابيات وسلبيات الشخصية من القصة؟ </label>
+                    <textarea required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>هل لديك خبرة سابقة في تقمص الشخصيات؟ اكتب عنها بالتفصيل</label>
+                    <textarea required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ماهو سبب رغبتك في دخول المدينة؟ </label>
+                    <textarea required></textarea>
+                </div>
+
+                <h3>الجزء الثاني: كيف ستتصرف شخصيتك؟ يرجى ربط تصرفاتك بالمواقف التالية بشخصيتك, علما أن عدم مطابقة تصرفات شخصيتك للبيانات المذكوره في الجزء الاول يقلل فرص قبولك.</h3>
+                <div class="form-group">
+                    <label>يوم عادي بنفس الروتين اليومي لك كسائق تاكسي وفي احدى الليالي الباردة وانت تعمل بوظيفتك اتصل بك شخص لكي تساعده بنقله من مكانه الى المكان اللذي يطلبه وعندما وصلت رأيته يحتجز شخص كرهينة. يبدو أن مجرم متقلب المزاج ماذا ستفعل؟ مع ذكر السبب ؟</label>
+                    <textarea required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>بعد طلبك من أحد مطاعم التوصيل وصلت طلبيتك للبيت وانت خارج لاستلامها رأيت موظف المطعم يتعرض للسرقة من شخص يبدو انه مضطرب عقليا. ما العمل؟ </label>
+                    <textarea required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>انت الان تحمل سلاح ناري توجهت لتبحث عن رهينة لتقوم بسطو مسلح على أحد المتاجر اكتشفت ان الشخص الذي اختطفته شخص ذو سلطة اجرامية في المدينة ماذا ستفعل في هذا الموقف؟</label>
+                    <textarea required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>وصلك بريد الكتروني محتواه التالي بيتك مرهون للبنك في حال عدم سداد المبلغ المتبقي عليك سيعرض في مزاد علني, و لا يمكنك السداد في الوقت المحدد فما الحل لإنقاذ بيتك؟ </label>
+                    <textarea required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">تقديم الطلب</button>
+            </form>
+        </div>
+    </div>
+<script>
+function acceptInstructions() {
+    document.getElementById('preTestInstructions').style.display = 'none';
+    document.getElementById('testForm').style.display = 'block';
+}
+
+function rejectInstructions() {
+    alert('لقد رفضت الشروط، سيتم إرجاعك للصفحة الرئيسية.');
+    showSection('home');
+}
+</script>
+
+    <script>
+        // جعل القوانين قابلة للطي والفتح
+        document.querySelectorAll('.rule-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showApplication(jobType) {
+            // تحقق إذا كان المستخدم مسجل الدخول
+            const userInfo = document.getElementById('userInfo');
+            if (userInfo.style.display !== 'flex') {
+                alert('⚠️ يرجى تسجيل الدخول أولاً باستخدام Discord');
+                return;
+            }
+            
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(jobType + '-application').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // معالجة نماذج التقديم
+// معالجة نماذج التقديم مع إرسالها للـ Discord Webhook
+document.getElementById('generalForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const user = JSON.parse(localStorage.getItem('discord_user'));
+    const userId = user ? user.id : null;
+
+    
+    
+    // جمع كل الإجابات
+    const form = e.target;
+    const fields = [];
+    form.querySelectorAll('input, textarea').forEach((el, index) => {
+        const label = el.previousElementSibling ? el.previousElementSibling.textContent : `السؤال ${index+1}`;
+        fields.push({
+            name: label,
+            value: el.value || "لم يتم الرد",
+            inline: false
+        });
+    });
+
+    const embedData = {
+        content: userId ? `<@${userId}> تم تقديم طلبك بنجاح!` : "",
+        embeds: [{
+            title: "📝 طلب انضمام جديد - Rmd City",
+            color: 0xFFFF00,
+            fields: fields,
+            footer: { text: "تم الإرسال في" },
+            timestamp: new Date().toISOString()
+        }],
+        allowed_mentions: {
+            parse: ["users"]
+        }
+    };
+
+    fetch("https://discord.com/api/webhooks/1434057751235006626/sHp0oJ4Iu0DDnj-ldP1fNUr5EexbxyG2Dyv77gZJ85EMFXz8GUJegx9tR1e0xx9L3CCO", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(embedData)
+    })
+    .then(res => {
+        if (res.ok) {
+            alert('✅ تم تقديم طلب الانضمام لـ Rmd City بنجاح!');
+            showSection('home');
+            form.reset();
+        } else {
+            alert('⚠️ حدث خطأ أثناء إرسال الطلب. حاول مرة أخرى.');
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert('⚠️ حدث خطأ أثناء إرسال الطلب.');
+    });
+});
+
+function logout() {
+            localStorage.removeItem('discord_token');
+            localStorage.removeItem('discord_user');
+            
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('discordLogin').style.display = 'inline-block';
+            document.getElementById('applyNow').style.display = 'none';
+            
+            alert('✅ تم تسجيل الخروج بنجاح!');
+            showSection('home');
+        }
+
+        // محاكاة تسجيل الدخول (في الواقع سيتم التعامل مع OAuth2)
+        function simulateDiscordLogin() {
+            // محاكاة الحصول على بيانات المستخدم من Discord
+            const discordUser = {
+                username: "غير مفعل",
+                avatar: "me",
+            };
+            
+            // حفظ بيانات المستخدم
+            localStorage.setItem('discord_token', 'simulated_token');
+            localStorage.setItem('discord_user', JSON.stringify(discordUser));
+            
+            // تحديث واجهة المستخدم
+            document.getElementById('userName').textContent = discordUser.username;
+            document.getElementById('userAvatar').textContent = discordUser.avatar;
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('discordLogin').style.display = 'none';
+            document.getElementById('applyNow').style.display = 'inline-block';
+            
+            alert('✅ تم تسجيل الدخول باستخدام Discord بنجاح!');
+            showSection('home');
+        }
+
+function checkLoginStatus() {
+    const token = localStorage.getItem('discord_token');
+    const user = JSON.parse(localStorage.getItem('discord_user'));
+
+    if (token && user) {
+        document.getElementById('userName').textContent = user.username;
+        document.getElementById('userAvatar').textContent = user.avatar;
+        document.getElementById('userInfo').style.display = 'flex';
+        document.getElementById('discordLogin').style.display = 'none';
+        document.getElementById('applyNow').style.display = 'inline-block';
+    } else {
+        document.getElementById('userInfo').style.display = 'none';
+        document.getElementById('discordLogin').style.display = 'inline-block';
+        document.getElementById('applyNow').style.display = 'none';
+    }
+}
+
+        // محاكاة معالجة رد OAuth2 (في الواقع سيتم التعامل مع هذا في الخادم)
+function handleOAuthResponse() {
+    const urlParams = new URLSearchParams(window.location.search); // <-- هنا
+    const code = urlParams.get('code');
+    
+    if (code) {
+        // محاكاة نجاح تسجيل الدخول
+        simulateDiscordLogin();
+
+        // إزالة الـ code من الرابط
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+}
+
+window.addEventListener('load', function() {
+    checkLoginStatus();
+    handleOAuthResponse();
+});
+    </script>
+</body>
+</html>
